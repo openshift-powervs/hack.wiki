@@ -151,16 +151,16 @@ spec:
 
 ```shell
 $ oc get machines -n openshift-machine-api | grep worker
-rdr-mkumatag-ocp-77gqf-worker-6tlvd   Running                          32m
-rdr-mkumatag-ocp-77gqf-worker-vjnhh   Running                          29m
+openshift-machine-api   rdr-mkumatag-ocp-77gqf-worker-8wfdq                                  3h
+openshift-machine-api   rdr-mkumatag-ocp-77gqf-worker-8wfdq                                  3h
 ```
 
 ```shell
-$ oc delete machine rdr-mkumatag-ocp-77gqf-worker-6tlvd -n openshift-machine-api
-$ oc delete machine rdr-mkumatag-ocp-77gqf-worker-vjnhh -n openshift-machine-api
+$ oc delete machine rdr-mkumatag-ocp-77gqf-worker-8wfdq -n openshift-machine-api
+$ oc delete machine rdr-mkumatag-ocp-77gqf-worker-8wfdq -n openshift-machine-api
 ```
 
-> Note: In the above delete command oc wont exit because of the finalizer issue due to an invalid machine object, hence need to be killed via ctrl+c and remove the finilizer
+> Note: In the above delete command oc won't exit because of the finalizer issue due to an invalid machine object, hence need to be killed via ctrl+c and remove the finalizer
 
 - Remove the finalizer from the workers stuck in the deleting state
 
@@ -173,7 +173,7 @@ $ oc get machines -n openshift-machine-api| grep worker | grep Deleting| awk -F 
 ```shell
 $ oc get csr -o name | xargs oc adm certificate approve
 ```
-- After that you will see the nodes in the OCP cluster
+- After that, you will see the nodes in the OCP cluster
 
 ```shell
 $ oc get nodes
