@@ -66,3 +66,18 @@ sshKey: <SSH PUBLIC KEY>
   ```
 
 ### Workarounds:
+
+#### Missing powervs-credentials-secret
+Fix:
+
+Create the following resource
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: powervs-credentials-secret
+  namespace: openshift-machine-api
+type: Opaque
+data:
+  ibmcloud_api_key:<APIKEY>
+```
