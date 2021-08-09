@@ -56,8 +56,8 @@ platform:
     #userid:
     #apikey: "set IBMCLOUD_PASSWORD instead"
 publish: External
-pullSecret: <PULL_SECRET FROM openshift.com sit>
-sshKey: <SSH PUBLIC KEY>
+pullSecret: '<PULL_SECRET FROM openshift.com sit>'
+sshKey: '<SSH PUBLIC KEY>'
 ```
   
 - Trigger the installer
