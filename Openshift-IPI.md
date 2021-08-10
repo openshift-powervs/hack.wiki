@@ -19,7 +19,12 @@
   export IBMCLOUD_ZONE="lon04"
   export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-20210804"
   ```
-- Install config file
+- Create the installation directory and Install config file
+
+```shell
+$ mkdir ocp-test
+$ vi install-config.yaml
+```
 ```yaml
 apiVersion: v1
 baseDomain: scnl-ibm.com
@@ -59,6 +64,9 @@ publish: External
 pullSecret: '<PULL_SECRET FROM openshift.com sit>'
 sshKey: '<SSH PUBLIC KEY>'
 ```
+> Note: Fill in the correct values for `name` `pullSecret` `sshKey` in `install-config.yaml` file
+
+> Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
   
 - Trigger the installer
   ```shell
