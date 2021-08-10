@@ -23,7 +23,7 @@
 
 ```shell
 $ mkdir ocp-test
-$ vi install-config.yaml
+$ vi ocp-test/install-config.yaml
 ```
 ```yaml
 apiVersion: v1
