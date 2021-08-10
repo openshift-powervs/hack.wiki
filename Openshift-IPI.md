@@ -67,6 +67,12 @@ sshKey: '<SSH PUBLIC KEY>'
 
 ### Workarounds:
 
+Set the kubeconfig file to access the OCP cluster via oc command
+
+```shell
+$ export KUBECONFIG=<dir>/auth/kubeconfig
+```
+
 #### Missing powervs-credentials-secret
 Fix:
 
@@ -74,9 +80,9 @@ Fix:
 Create the following resource
 ```shell
 # base64 of API KEY
-export BASE64_API_KEY=$(echo -n $IBMID_PASSWORD | base64)
+$ export BASE64_API_KEY=$(echo -n $IBMID_PASSWORD | base64)
 
-cat <<EOL > openshift-machine-api-powervs-credentials.yaml
+$ cat <<EOL > openshift-machine-api-powervs-credentials.yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -87,7 +93,7 @@ data:
   ibmcloud_api_key: ${BASE64_API_KEY}
 EOL
 
-oc apply -f openshift-machine-api-powervs-credentials.yaml
+$ oc apply -f openshift-machine-api-powervs-credentials.yaml
 ```
 
 #### Add worker nodes
