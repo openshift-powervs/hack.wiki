@@ -70,16 +70,22 @@ sshKey: '<SSH PUBLIC KEY>'
 #### Missing powervs-credentials-secret
 Fix:
 
+
 Create the following resource
-```yaml
+```shell
+# base64 of API KEY
+export BASE64_API_KEY=$(echo -n $IBMID_PASSWORD | base64)
+
+cat <<EOL > rdr-mkumatag-ocp/manifests/openshift-machine-api-powervs-credentials.yaml
 apiVersion: v1
 kind: Secret
 metadata:
-  name: powervs-credentials-secret
+  name: powervs-credentials
   namespace: openshift-machine-api
 type: Opaque
 data:
-  ibmcloud_api_key:<APIKEY>
+  ibmcloud_api_key: ${BASE64_API_KEY}
+EOL
 ```
 
 #### Add worker nodes
