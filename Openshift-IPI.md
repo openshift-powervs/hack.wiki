@@ -7,7 +7,7 @@
 
 - Git clone and build the code
   ```shell
-  $ git clone https://github.com/openshift-powervs/installer.git
+  $ git clone https://github.com/openshift-powervs/installer.git && cd installer
   $ go mod vendor
   $ ./hack/build.sh
   ```
