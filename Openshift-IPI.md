@@ -127,7 +127,7 @@ rdr-mkumatag-ocp-77gqf-worker-vjnhh   Ready    worker   20m     v1.21.1+bff0221-
 
 ### How to fix DNS for ingress
 
-Find the respective load balancer(one without `-int`)
+- Find the respective load balancer(one without `-int`)
 
 ```shell
 $ ibmcloud is lb r018-2e53e02c-5bd7-450b-809e-56fc5ee62d0c
@@ -161,17 +161,17 @@ Security groups             ID                                          Name
 Security groups supported   true
 ```
 
-Run the following command to create a backend pool for the ingress app and include the worker nodes in it.
+- Run the following command to create a backend pool for the ingress app and include the worker nodes in it.
 
 ```shell
 ibmcloud is load-balancer-pool-create ingress-443 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 443, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 443, "target": { "address": "<worker2>"}, "weight": 50 }]'
 ibmcloud is load-balancer-pool-create ingress-80 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 80, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 80, "target": { "address": "<worker2>"}, "weight": 50 }]'
 ```
 
-Configure the front end listeners pointing to the proper back-end pools
+- Configure the front end listeners pointing to the proper back-end pools
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.06.58%20PM.png)
 
-Configure the security group attached with allowing traffic to those 2 ports - 443, 80
+- Configure the security group attached with allowing traffic to those 2 ports - 443, 80
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.10.58%20PM.png)
