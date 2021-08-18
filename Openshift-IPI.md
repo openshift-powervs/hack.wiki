@@ -170,5 +170,7 @@ ibmcloud is load-balancer-pool-create ingress-80 <POOL_ID> round_robin tcp 20 2 
 
 Configure the front end listeners pointing to the proper back-end pools
 
+![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.06.58%20PM.png)
+
 Configure the security group attached with allowing traffic to those 2 ports - 443, 80
 
