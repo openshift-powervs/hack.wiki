@@ -174,4 +174,4 @@ Configure the front end listeners pointing to the proper back-end pools
 
 Configure the security group attached with allowing traffic to those 2 ports - 443, 80
 
-https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.10.58%20PM.png
+![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.10.58%20PM.png)
