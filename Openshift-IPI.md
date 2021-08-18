@@ -123,3 +123,52 @@ rdr-mkumatag-ocp-77gqf-master-2       Ready    master   3h45m   v1.21.1+bff0221-
 rdr-mkumatag-ocp-77gqf-worker-6tlvd   Ready    worker   20m     v1.21.1+bff0221-1424-dirty-dirty
 rdr-mkumatag-ocp-77gqf-worker-vjnhh   Ready    worker   20m     v1.21.1+bff0221-1424-dirty-dirty
 ```
+
+
+### How to fix DNS for ingress
+
+Find the respective load balancer(one without `-int`)
+
+```shell
+$ ibmcloud is lb r018-2e53e02c-5bd7-450b-809e-56fc5ee62d0c
+Getting load balancer r018-2e53e02c-5bd7-450b-809e-56fc5ee62d0c under account IBM - Power Cloud as user mkumatag@in.ibm.com...
+
+ID                          r018-2e53e02c-5bd7-450b-809e-56fc5ee62d0c
+Name                        rdr-mkumatag-ocp-4vc4k-loadbalancer
+CRN                         crn:v1:bluemix:public:is:eu-gb:a/65b64c1f1c29460e8c2e4bbfbd893c2c::load-balancer:r018-2e53e02c-5bd7-450b-809e-56fc5ee62d0c
+Family                      Application
+Datapath logging active     false
+Host name                   2e53e02c-eu-gb.lb.appdomain.cloud
+Subnets                     ID                                          Name
+                            0797-3ad4cd4b-2fd3-4813-9790-b4f81c2e2be2   subnet2
+
+Public IPs                  141.125.160.128, 141.125.106.104
+Private IPs                 10.242.64.149, 10.242.64.148
+Provision status            active
+Operating status            online
+Is public                   true
+Listeners                   r018-1d411997-066a-4935-a658-12362021b1a3, r018-544b2573-ce84-4ba7-a2c4-0e8a15c1edfe, r018-5bb890a5-736a-4692-8583-8545d1fdac53
+Pools                       ID                                          Name
+                            r018-a666ab3b-23d4-4cf2-889c-790913330c75   openshift-api-server
+
+Resource group              ID                                 Name
+                            c1cb9b2679344ee9951ab8b4bc22eca0   powervs-ipi-resource-group
+
+Created                     2021-08-17T11:07:00.292+05:30
+Security groups             ID                                          Name
+                            r018-86f801ea-3df0-45cb-ac32-fb8d9456aa49   rdr-mkumatag-ocp-4vc4k-ocp-sec-group
+
+Security groups supported   true
+```
+
+Run the following command to create a backend pool for the ingress app and include the worker nodes in it.
+
+```shell
+ibmcloud is load-balancer-pool-create ingress-443 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 443, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 443, "target": { "address": "<worker2>"}, "weight": 50 }]'
+ibmcloud is load-balancer-pool-create ingress-80 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 80, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 80, "target": { "address": "<worker2>"}, "weight": 50 }]'
+```
+
+Configure the front end listeners pointing to the proper back-end pools
+
+Configure the security group attached with allowing traffic to those 2 ports - 443, 80
+
