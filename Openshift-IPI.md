@@ -55,11 +55,9 @@ platform:
   powervs:
     clusterOSImage: "https://art-rhcos-ci.s3.amazonaws.com/releases/rhcos-4.7-ppc64le/47.83.202102081610-0/ppc64le/rhcos-47.83.202102081610-0-metal.ppc64le.raw.gz"
     region: eu-gb
-    #until GetSession() is updated: export IBMCLOUD_REGION=eu-gb
     zone: lon04
-    #until GetSession() is updated: export IBMCLOUD_ZONE=lon04
-    #userid:
-    #apikey: "set IBMCLOUD_PASSWORD instead"
+    userid: you@xx.ibm.com
+    apikey: blah # or set API_KEY
 publish: External
 pullSecret: '<PULL_SECRET FROM openshift.com sit>'
 sshKey: '<SSH PUBLIC KEY>'
