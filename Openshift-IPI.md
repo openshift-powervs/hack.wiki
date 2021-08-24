@@ -14,7 +14,7 @@
 - Set the environment variables
   ```shell
   export IBMID="mkumatag@in.ibm.com"
-  export IBMID_APIKEY=<API_KEY>
+  export IBM_APIKEY=<API_KEY>
   export IBMCLOUD_REGION="lon"
   export IBMCLOUD_ZONE="lon04"
   export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-202108060727"
@@ -53,11 +53,11 @@ networking:
   - 172.30.0.0/16
 platform:
   powervs:
-    clusterOSImage: "https://art-rhcos-ci.s3.amazonaws.com/releases/rhcos-4.7-ppc64le/47.83.202102081610-0/ppc64le/rhcos-47.83.202102081610-0-metal.ppc64le.raw.gz"
-    region: eu-gb
+    clusterOSImage: "rhcos-49-84-202108041519-0"
+    region: lon
     zone: lon04
     userid: you@xx.ibm.com
-    apikey: blah # or set API_KEY
+    apikey: blah # or set IBM_APIKEY
 publish: External
 pullSecret: '<PULL_SECRET FROM openshift.com sit>'
 sshKey: '<SSH PUBLIC KEY>'
@@ -75,7 +75,7 @@ sshKey: '<SSH PUBLIC KEY>'
 - Create `powervs-credentials` secret
 
 ```shell
-export BASE64_API_KEY=$(echo -n $IBMID_APIKEY | base64)
+export BASE64_API_KEY=$(echo -n $IBM_APIKEY | base64)
 cat <<EOL > ocp-test/manifests/openshift-machine-api-powervs-credentials.yaml
 apiVersion: v1
 kind: Secret
