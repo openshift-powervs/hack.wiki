@@ -1,5 +1,5 @@
 
-## PowerVS IPI - Doc
+## Power VS IPI - Doc
 
 > Note: The intention for this doc is to address instructions to install, todos, issues, anything we want to maintain as a running doc
 
