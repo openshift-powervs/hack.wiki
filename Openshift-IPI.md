@@ -13,44 +13,25 @@
   ```
 - Set the environment variables
   ```shell
-  export IBMID="mkumatag@in.ibm.com"
   export IBMCLOUD_API_KEY=<API_KEY>
-  export IBMCLOUD_REGION="lon"
-  export IBMCLOUD_ZONE="lon04"
   export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-202108060727"
   ```
 - Create the installation directory and Install config file
 
 ```shell
 $ mkdir ocp-test
+$ openshift-install  create install-config.yaml --dir test
+```
+1. domain should be `scnl-ibm.com`
+1. cluster name should being with `rdr-`
+> Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
+
+- Override the OS image by setting clusterOSImage:
+```
 $ vi ocp-test/install-config.yaml
 ```
 ```yaml
-apiVersion: v1
-baseDomain: scnl-ibm.com
-compute:
-- architecture: ppc64le
-  hyperthreading: Enabled
-  name: worker
-  platform: {}
-  replicas: 2
-controlPlane:
-  architecture: ppc64le
-  hyperthreading: Enabled
-  name: master
-  platform: {}
-  replicas: 3
-metadata:
-  name: <NAME OF THE CLUSTER>
-networking:
-  clusterNetwork:
-  - cidr: 10.128.0.0/14
-    hostPrefix: 23
-  machineNetwork:
-  - cidr: 10.0.0.0/16
-  networkType: OpenShiftSDN
-  serviceNetwork:
-  - 172.30.0.0/16
+
 platform:
   powervs:
     clusterOSImage: "rhcos-49-84-202108041519-0"
@@ -58,13 +39,7 @@ platform:
     zone: lon04
     userid: you@xx.ibm.com
     apikey: blah # or set IBMCLOUD_API_KEY
-publish: External
-pullSecret: '<PULL_SECRET FROM openshift.com sit>'
-sshKey: '<SSH PUBLIC KEY>'
 ```
-> Note: Fill in the correct values for `name` `pullSecret` `sshKey` in `install-config.yaml` file
-
-> Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
 
 - Create manifests
 
