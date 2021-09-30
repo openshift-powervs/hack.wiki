@@ -20,7 +20,7 @@
 
 ```shell
 $ mkdir ocp-test
-$ openshift-install  create install-config.yaml --dir test
+$ openshift-install  create install-config.yaml --dir ocp-test
 ```
 1. domain should be `scnl-ibm.com`
 1. cluster name should being with `rdr-`
@@ -137,8 +137,8 @@ Security groups supported   true
 - Run the following command to create a backend pool for the ingress app and include the worker nodes in it.
 
 ```shell
-ibmcloud is load-balancer-pool-create ingress-443 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 443, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 443, "target": { "address": "<worker2>"}, "weight": 50 }]'
-ibmcloud is load-balancer-pool-create ingress-80 <POOL_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 80, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 80, "target": { "address": "<worker2>"}, "weight": 50 }]'
+ibmcloud is load-balancer-pool-create ingress-443 <LB_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 443, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 443, "target": { "address": "<worker2>"}, "weight": 50 }]'
+ibmcloud is load-balancer-pool-create ingress-80 <LB_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 80, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 80, "target": { "address": "<worker2>"}, "weight": 50 }]'
 ```
 
 - Configure the front end listeners pointing to the proper back-end pools
@@ -148,3 +148,8 @@ ibmcloud is load-balancer-pool-create ingress-80 <POOL_ID> round_robin tcp 20 2 
 - Configure the security group attached with allowing traffic to those 2 ports - 443, 80
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.10.58%20PM.png)
+
+- Complete the install: 
+```shell
+TF_LOG=debug ./openshift-install wait-for install-complete --log-level=debug --dir ocp-test
+```
