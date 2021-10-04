@@ -34,7 +34,7 @@ $ vi ocp-test/install-config.yaml
 
 platform:
   powervs:
-    clusterOSImage: "rhcos-49-84-202108041519-0"
+    clusterOSImage: "rhcos-410-84-202109241717"
     region: lon
     zone: lon04
     userid: you@xx.ibm.com
