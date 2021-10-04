@@ -14,7 +14,7 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-202108060727"
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-202109271853"
   ```
 - Create the installation directory and Install config file
 
