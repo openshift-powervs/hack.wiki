@@ -76,27 +76,6 @@ Set the kubeconfig file to access the OCP cluster via oc command
 $ export KUBECONFIG=<dir>/auth/kubeconfig
 ```
 
-#### Add worker nodes
-
-- Accept all the pending crs
-```shell
-$ oc get csr -o name | xargs oc adm certificate approve
-```
-
-> Note: May need to accept 2-3 times.
-
-- After that, you will see the nodes in the OCP cluster
-
-```shell
-$ oc get nodes
-NAME                                  STATUS   ROLES    AGE     VERSION
-rdr-mkumatag-ocp-77gqf-master-0       Ready    master   3h44m   v1.21.1+bff0221-1424-dirty-dirty
-rdr-mkumatag-ocp-77gqf-master-1       Ready    master   3h44m   v1.21.1+bff0221-1424-dirty-dirty
-rdr-mkumatag-ocp-77gqf-master-2       Ready    master   3h45m   v1.21.1+bff0221-1424-dirty-dirty
-rdr-mkumatag-ocp-77gqf-worker-6tlvd   Ready    worker   20m     v1.21.1+bff0221-1424-dirty-dirty
-rdr-mkumatag-ocp-77gqf-worker-vjnhh   Ready    worker   20m     v1.21.1+bff0221-1424-dirty-dirty
-```
-
 
 ### How to fix DNS for ingress
 
