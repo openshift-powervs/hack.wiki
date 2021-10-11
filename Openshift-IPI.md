@@ -41,6 +41,8 @@ platform:
     apikey: blah # or set IBMCLOUD_API_KEY
 ```
 
+Note: When testing in staging, manually update the sysType to `sysType: s922-ocp`
+
 - Create manifests
 
 ```shell
