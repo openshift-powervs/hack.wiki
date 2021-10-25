@@ -71,6 +71,7 @@ EOL
   ```
 
 ### Workarounds:
+- In case of errors about existing components, or just to wipe out a cluster, run this cleanup script: https://github.com/openshift-powervs/hack/blob/main/scripts/cleanup.sh
 
 Set the kubeconfig file to access the OCP cluster via oc command
 
