@@ -135,3 +135,9 @@ ibmcloud is load-balancer-pool-create ingress-80 <LB_ID> round_robin tcp 20 2 5 
 ```shell
 TF_LOG=debug ./openshift-install wait-for install-complete --log-level=debug --dir ocp-test
 ```
+
+### Troubleshooting
+
+IPI is supposedly opinionated, allowing few user customizations, thus solid, works every time, and everything, but still dealing with Cloud which goes through constant changes, and sometimes things do break.
+
+- One of the issues that might happen, due to fluid nature of Cloud/PowerVS, is around VM creation and network routing. If you get hit by this issue early in `openshift-install create cluster` run, you might want to SSH into bootstrap and/or master VM to check things around. We have a "jumpbox" set up that'd allow you to do just that. As of this writing, it's `ssh -J jump@158.175.161.214 core@<private_ip_address>` (in our development VLAN). Can't get it to work? Post to our Slack channel, ask for help, and somebody will come to help you.
