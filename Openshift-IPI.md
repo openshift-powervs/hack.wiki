@@ -14,13 +14,12 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE="quay.io/powercloud/openshift-release:4.9-powervs-202109271853"
   ```
 - Create the installation directory and Install config file
 
 ```shell
 $ mkdir ocp-test
-$ openshift-install  create install-config.yaml --dir ocp-test
+$ openshift-install  create install-config --dir ocp-test
 ```
 1. domain should be `scnl-ibm.com`
 1. cluster name should being with `rdr-`
@@ -34,11 +33,17 @@ $ vi ocp-test/install-config.yaml
 
 platform:
   powervs:
+    serviceInstance: "e449d86e-c3a0-4c07-959e-8557fdf55482"
     clusterOSImage: "rhcos-410-84-202109241717"
     region: lon
     zone: lon04
     userid: you@xx.ibm.com
     apikey: blah # or set IBMCLOUD_API_KEY
+    powervsResourceGroup: "powervs-ipi-resource-group"
+    vpc: "powervs-ipi"
+    subnets:
+    - subnet2
+    pvsNetworkName: pvs-ipi-net
 ```
 
 Note: When testing in staging, manually update the sysType to `sysType: s922-ocp`
@@ -72,6 +77,8 @@ EOL
 
 ### Workarounds:
 - In case of errors about existing components, or just to wipe out a cluster, run this cleanup script: https://github.com/openshift-powervs/hack/blob/main/scripts/cleanup.sh
+
+Your security groups will most likely not be deleted after the number of tries in the script, so wait about 5 minutes and re-run the script if they aren't.
 
 Set the kubeconfig file to access the OCP cluster via oc command
 
