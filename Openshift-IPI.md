@@ -14,6 +14,7 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly@sha256:97a373eacfbcc2ae089cf9241caf8111e25db410cc42706782934a000f958bbf
   ```
 - Create the installation directory and Install config file
 
