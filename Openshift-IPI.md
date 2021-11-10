@@ -19,7 +19,7 @@
 
 ```shell
 $ mkdir ocp-test
-$ openshift-install  create install-config --dir ocp-test
+$ ./bin/openshift-install  create install-config --dir ocp-test
 ```
 1. domain should be `scnl-ibm.com`
 1. cluster name should being with `rdr-`
