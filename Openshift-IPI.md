@@ -37,6 +37,7 @@ platform:
     clusterOSImage: "rhcos-410-84-202109241717"
     region: lon
     zone: lon04
+    vpcRegion: eu-gb
     userid: you@xx.ibm.com
     apikey: blah # or set IBMCLOUD_API_KEY
     powervsResourceGroup: "powervs-ipi-resource-group"
