@@ -82,8 +82,10 @@ EOL
 
 ### Workarounds:
 - In case of errors about existing components, or just to wipe out a cluster, run this cleanup script: https://github.com/openshift-powervs/hack/blob/main/scripts/cleanup.sh
+  
+   Example usage: `CLUSTER_NAME=rdr-cln INFRA_ID="$(cat ocp-test/terraform.tfvars.json | jq -r .cluster_id)" ./cleanup.sh`
 
-Your security groups will most likely not be deleted after the number of tries in the script, so wait about 5 minutes and re-run the script if they aren't.
+   Your security groups will most likely not be deleted after the number of tries in the script, so wait about 5 minutes and re-run the script if they aren't.
 
 Set the kubeconfig file to access the OCP cluster via oc command
 
