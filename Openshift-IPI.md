@@ -16,6 +16,9 @@
   export IBMCLOUD_API_KEY=<API_KEY>
   export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly@sha256:97a373eacfbcc2ae089cf9241caf8111e25db410cc42706782934a000f958bbf
   ```
+
+- Until the MAPIO patch is picked up (hopefully by 11/12 or 11/15), we can use `OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/powercloud/openshift-release:4.9-powervs-202110251450` if anyone needs worker nodes to be spun up.
+
 - Create the installation directory and Install config file
 
 ```shell
