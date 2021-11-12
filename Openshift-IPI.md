@@ -147,7 +147,7 @@ ibmcloud is load-balancer-pool-create ingress-80 <LB_ID> round_robin tcp 20 2 5 
 
 - Complete the install: 
 ```shell
-TF_LOG=debug ./openshift-install wait-for install-complete --log-level=debug --dir ocp-test
+TF_LOG=debug ./bin/openshift-install wait-for install-complete --log-level=debug --dir ocp-test
 ```
 
 ### Troubleshooting
