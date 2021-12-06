@@ -14,10 +14,9 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly@sha256:97a373eacfbcc2ae089cf9241caf8111e25db410cc42706782934a000f958bbf
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=registry.ci.openshift.org/ocp-ppc64le/release-ppc64le:4.10.0-0.nightly-ppc64le-2021-12-06-194259
   ```
-
-- Until the MAPIO patch is picked up (hopefully by 11/12 or 11/15), we can use `OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/powercloud/openshift-release:4.9-powervs-202110251450` if anyone needs worker nodes to be spun up.
+<br>
 
 - Create the installation directory and Install config file
 
@@ -26,7 +25,7 @@ $ mkdir ocp-test
 $ ./bin/openshift-install  create install-config --dir ocp-test
 ```
 1. domain should be `scnl-ibm.com`
-1. cluster name should being with `rdr-`
+1. cluster name should begin with `rdr-`
 > Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
 
 - Override the OS image by setting clusterOSImage:
