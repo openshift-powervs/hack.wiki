@@ -14,7 +14,7 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=registry.ci.openshift.org/ocp-ppc64le/release-ppc64le:4.10.0-0.nightly-ppc64le-2021-12-06-194259
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly:4.10.0-0.nightly-ppc64le-2021-12-06-194259
   ```
 <br>
 
