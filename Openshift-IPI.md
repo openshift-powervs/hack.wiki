@@ -140,7 +140,7 @@ ibmcloud is load-balancer-pool-create ingress-80 <LB_ID> round_robin tcp 20 2 5 
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.06.58%20PM.png)
 
-- Configure the security group attached with allowing traffic to those 2 ports - 443, 80
+- Create two new inbound rules allowing ports 80 and 443 for your existing security group:
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.10.58%20PM.png)
 
