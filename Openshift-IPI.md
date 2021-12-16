@@ -136,7 +136,7 @@ ibmcloud is load-balancer-pool-create ingress-443 <LB_ID> round_robin tcp 20 2 5
 ibmcloud is load-balancer-pool-create ingress-80 <LB_ID> round_robin tcp 20 2 5 tcp --members '[{"port": 80, "target": { "address": "<worker1>"}, "weight": 50 }, {"port": 80, "target": { "address": "<worker2>"}, "weight": 50 }]'
 ```
 
-- Configure the front end listeners pointing to the proper back-end pools
+- Configure the front end listeners pointing to the proper back-end pools by clicking Create to create a front end TCP listener, and select the appropriate pool. Do this once for each port 443 and 80. You'll then see the following:
 
 ![](https://github.com/openshift-powervs/hack/blob/main/Screenshot%202021-08-18%20at%205.06.58%20PM.png)
 
