@@ -153,4 +153,7 @@ TF_LOG=debug ./bin/openshift-install wait-for install-complete --log-level=debug
 
 IPI is supposedly opinionated, allowing few user customizations, thus solid, works every time, and everything, but still dealing with Cloud which goes through constant changes, and sometimes things do break.
 
+- If your bootstrap fails completely, the master nodes may have failed to get their ignition config files from the bootstrap node itself. If you open the console from the UI for your masters, and they're reporting a "network not found" error, delete everything and start over. Our temporary DHCP network seems to have a bottleneck and will get congested if too many clusters are being spun up. If your masters booted and have hostnames, continue to the next steps.
+
 - One of the issues that might happen, due to fluid nature of Cloud/PowerVS, is around VM creation and network routing. If you get hit by this issue early in `openshift-install create cluster` run, you might want to SSH into bootstrap and/or master VM to check things around. We have a "jumpbox" set up that'd allow you to do just that. As of this writing, it's `ssh -J jump@158.175.161.214 core@<private_ip_address>` (in our development VLAN). Can't get it to work? Post to our Slack channel, ask for help, and somebody will come to help you.
+
