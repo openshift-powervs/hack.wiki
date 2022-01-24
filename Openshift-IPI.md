@@ -37,7 +37,6 @@ $ vi ocp-test/install-config.yaml
 platform:
   powervs:
     serviceInstance: "e449d86e-c3a0-4c07-959e-8557fdf55482"
-    clusterOSImage: "rhcos-410-84-202109241717"
     region: lon
     zone: lon04
     vpcRegion: eu-gb
