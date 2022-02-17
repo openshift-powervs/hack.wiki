@@ -75,7 +75,7 @@ EOL
 
 - Trigger the installer
   ```shell
-  ./bin/openshift-install create cluster --dir ocp-test
+  TF_LOG=debug ./bin/openshift-install create cluster --log-level=debug --dir ocp-test
   ```
 
 ### Workarounds:
