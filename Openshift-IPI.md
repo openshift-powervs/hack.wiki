@@ -29,7 +29,7 @@ $ mkdir ocp-test
 $ ./bin/openshift-install  create install-config --dir ocp-test
 ```
 1. domain should be `scnl-ibm.com`
-1. cluster name should begin with `rdr-`
+1. cluster name should begin with `rdr-<your_ibm_id`
 > Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
 
 Note: When testing in staging, manually update the sysType to `sysType: s922-ocp`
