@@ -14,11 +14,11 @@
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly@sha256:32813b0745ecf5e975115c2d32b034a29bcbb83333ff2104479a46d9f97b79e5
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-04-14-130031
   ```
      Note: You can find the latest promoted release image here: https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview <br>
      You shouldn't need any special pull secrets to download these images. <br>
-     Make sure you can pull the image before you spin up a cluster, e.g. `podman pull quay.io/openshift-release-dev/ocp-release-nightly@sha256:32813b0745ecf5e975115c2d32b034a29bcbb83333ff2104479a46d9f97b79e5`
+     Make sure you can pull the image before you spin up a cluster, e.g. `podman pull quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-04-14-130031`
 <br>
 
 - Create the installation directory and Install config file
