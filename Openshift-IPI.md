@@ -5,12 +5,21 @@
 
 ### How to trigger ipi installer:
 
+Pre-reqs:
+- [optional] A resource group. If none is supplied the default group will be used.
+- A precreated DNS domain in IBM Cloud CIS (this can be reused by as many teams as wanted, as long as cluster names are unique)
+- A pre-created Power VS Service Instance
+
+If building from source:
 - Git clone and build the code
   ```shell
   $ git clone https://github.com/openshift-powervs/installer.git && cd installer
   $ go mod vendor
-  $ ./hack/build.sh
+  $ DEFAULT_ARCH=ppc64le ./hack/build.sh
   ```
+Or get the installer from the latest nightly (e.g.https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview/4.11.0-0.nightly-ppc64le-2022-05-06-144942/openshift-install-linux-amd64.tar.gz)
+
+
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
@@ -28,8 +37,10 @@ If you don't have an install-config.yaml already:
 $ mkdir ocp-test
 $ ./bin/openshift-install  create install-config --dir ocp-test
 ```
-1. domain should be `scnl-ibm.com`
+1. domain should be `scnl-ibm.com` (for the dev teams)
 1. cluster name should begin with `rdr-<your_ibm_id`
+1. manually enter the ID of your service instance (ibmcloud login -r <ibmcloud region>; ibmcloud sl | grep <inst name>)
+
 > Note: `pullSecret` can be found from the following [link](https://console.redhat.com/openshift/install/power/user-provisioned)
 
 Note: When testing in staging, manually update the sysType to `sysType: s922-ocp`
