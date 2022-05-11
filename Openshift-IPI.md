@@ -73,7 +73,7 @@ You'll need to get two credentials files from someone who has admin authority on
 cp ~/Downloads/openshift-cloud-controller-manager-ibm-cloud-credentials-credentials.yaml ocp-test/manifests/.
 cp ~/Downloads/openshift-ingress-operator-cloud-credentials-credentials.yaml ocp-test/manifests/.
 ```
-Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own.
+Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. For more information, see https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
 
 - Trigger the installer
   ```shell
