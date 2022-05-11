@@ -23,7 +23,7 @@ Or get the installer from the latest nightly (e.g.https://mirror.openshift.com/p
 - Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
-  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-04-14-130031
+  export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-05-10-222820
   ```
      Note: You can find the latest promoted release image here: https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview <br>
      You shouldn't need any special pull secrets to download these images. <br>
