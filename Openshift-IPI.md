@@ -49,31 +49,16 @@ Note: When testing in staging, manually update the sysType to `sysType: s922-ocp
 
 ```shell
 ./bin/openshift-install create manifests --dir ocp-test
-```
 
-- Create `powervs-credentials` secret
-
-```shell
-export BASE64_API_KEY=$(echo -n $IBMCLOUD_API_KEY | base64)
-cat <<EOL > ocp-test/manifests/openshift-machine-api-powervs-credentials.yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: powervs-credentials
-  namespace: openshift-machine-api
-type: Opaque
-data:
-  ibmcloud_api_key: ${BASE64_API_KEY}
-EOL
-```
 - Cloud Credentials
 
-You'll need to get two credentials files from someone who has admin authority on your account. Copy them into your `manifests/` directory:
+You'll need to get three credentials files from someone who has admin authority on your account. Copy them into your `manifests/` directory:
 ```shell
 cp ~/Downloads/openshift-cloud-controller-manager-ibm-cloud-credentials-credentials.yaml ocp-test/manifests/.
 cp ~/Downloads/openshift-ingress-operator-cloud-credentials-credentials.yaml ocp-test/manifests/.
+cp ~/Downloads/openshift-machine-api-powervs-credentials-credentials.yaml ocp-test/manifests/.
 ```
-Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. For more information, see https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
+Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. (This will work if you have enough access, but that's not technically how users will do this, so please help us find problems early by doing it this way). You may also created these service ids and files yourself if you want. Just remember to delete old service IDs. For more information, see https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
 
 - Trigger the installer
   ```shell
