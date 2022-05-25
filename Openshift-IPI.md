@@ -58,7 +58,7 @@ cp ~/Downloads/openshift-cloud-controller-manager-ibm-cloud-credentials-credenti
 cp ~/Downloads/openshift-ingress-operator-cloud-credentials-credentials.yaml ocp-test/manifests/.
 cp ~/Downloads/openshift-machine-api-powervs-credentials-credentials.yaml ocp-test/manifests/.
 ```
-Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. (This will work if you have enough access, but that's not technically how users will do this, so please help us find problems early by doing it this way). You may also created these service ids and files yourself if you want. Just remember to delete old service IDs. For more information, see https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
+Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. (This will work if you have enough access, but that's not technically how users will do this, so please help us find problems early by doing it this way). You may also created these service ids and files yourself if you want. Just remember to delete old service IDs. For more information, see https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#ibm-cloud-power-vs and https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
 
 - Trigger the installer
   ```shell
