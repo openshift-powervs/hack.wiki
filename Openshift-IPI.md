@@ -92,7 +92,7 @@ You can set up a jumpbox on the same DHCP network. Give it a public IP and add i
 Then you can ssh -J <jumpbox> core@bootstrap from your system.
 
 If you don't have the -J option, you can use agent forwarding:
-ssh  -o ForwardAgent=yes root@<jumpbox>, then from there, ssh core@<bootstrap>
+ssh  -o ForwardAgent=yes root@\<jumpbox\>, then from there, ssh core@\<bootstrap\>
 
 - Make sure you can ping the 192.x control plane IPs from the bootstrap node
 - Make sure you can ping the private network gateway (192.168.0.1)
