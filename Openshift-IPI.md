@@ -82,7 +82,18 @@ $ export KUBECONFIG=<dir>/auth/kubeconfig
 
 IPI is supposedly opinionated, allowing few user customizations, thus solid, works every time, and everything, but still dealing with Cloud which goes through constant changes, and sometimes things do break.
 
-- If your bootstrap fails completely, the master nodes may have failed to get their ignition config files from the bootstrap node itself. If you open the console from the UI for your masters, and they're reporting a "network not found" error, delete everything and start over. Our temporary DHCP network seems to have a bottleneck and will get congested if too many clusters are being spun up. If your masters booted and have hostnames, continue to the next steps.
+Getting bootstrap and master node IPs:
 
-- One of the issues that might happen, due to fluid nature of Cloud/PowerVS, is around VM creation and network routing. If you get hit by this issue early in `openshift-install create cluster` run, you might want to SSH into bootstrap and/or master VM to check things around. We have a "jumpbox" set up that'd allow you to do just that. As of this writing, it's `ssh -J jump@158.175.161.214 core@<private_ip_address>` (in our development VLAN). Can't get it to work? Post to our Slack channel, ask for help, and somebody will come to help you.
+# cat bootstrap.tfvars.json | jq .bootstrap_private_ip
+# cat cluster.tfvars.json | jq .control_plane_ips
 
+You can set up a jumpbox on the same DHCP network. Give it a public IP and add it to the same DHCP network:
+
+Then you can ssh -J <jumpbox> core@bootstrap from your system.
+
+If you don't have the -J option, you can use agent forwarding:
+ssh  -o ForwardAgent=yes root@<jumpbox>, then from there, ssh core@<bootstrap>
+
+- Make sure you can ping the 192.x control plane IPs from the bootstrap node
+- Make sure you can ping the private network gateway (192.168.0.1)
+- If you're having connectivity problems, you can also try creating a VM in the VPC and pinging that. Just remember to allow ICMP in the security group rule there.
