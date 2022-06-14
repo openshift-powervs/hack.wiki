@@ -84,8 +84,8 @@ IPI is supposedly opinionated, allowing few user customizations, thus solid, wor
 
 Getting bootstrap and master node IPs:
 
-# cat bootstrap.tfvars.json | jq .bootstrap_private_ip
-# cat cluster.tfvars.json | jq .control_plane_ips
+\# cat bootstrap.tfvars.json | jq .bootstrap_private_ip\
+\# cat cluster.tfvars.json | jq .control_plane_ips
 
 You can set up a jumpbox on the same DHCP network. Give it a public IP and add it to the same DHCP network:
 
