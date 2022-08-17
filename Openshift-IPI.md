@@ -65,8 +65,11 @@ Note: These will contain API keys that are tied to a service account created und
   TF_LOG=debug ./bin/openshift-install create cluster --log-level=debug --dir ocp-test
   ```
 
+## Destroy
+We no longer need the cleanup script. `openshift-install destroy cluster` works, but may have timeouts and need to be run multiple times.
+
 ### Workarounds:
-- In case of errors about existing components, or just to wipe out a cluster, run this cleanup script in this PR: https://github.com/openshift-powervs/hack/pull/10. It does need some work, so bug Christy to fix it after you've gotten your cluster created.
+- If you accidentally delete your test dir, you can still use the cleanup script. https://github.com/openshift-powervs/hack/blob/main/scripts/cleanup.sh
   
    Example usage: `CLUSTER_NAME=rdr-cln INFRA_ID="$(cat ocp-test/terraform.tfvars.json | jq -r .cluster_id)" ./cleanup.sh`
 
