@@ -49,14 +49,20 @@ Note: When testing in staging, manually update the sysType to `sysType: s922-ocp
 
 ```shell
 ./bin/openshift-install create manifests --dir ocp-test
-
+```
 - Cloud Credentials
 
-You'll need to get three credentials files from someone who has admin authority on your account. Copy them into your `manifests/` directory:
+Extract cloud credential requests from the build and generate cloud credentials using ccoctl
+```shell
+oc adm release extract --cloud=powervs --credentials-requests quay.io/openshift-release-dev/ocp-release-nightly@sha256:dd6ca3e165aca4e05e80726e23b4f74112afbf5d2ef04c24bc8f9d80f942ef1a --to=new_crs -a ./.hypershift/pull_secret.txt --filter-by-os=linux/ppc64le
+```
+
+You'll need to get four credentials files from someone who has admin authority on your account. Copy them into your `manifests/` directory:
 ```shell
 cp ~/Downloads/openshift-cloud-controller-manager-ibm-cloud-credentials-credentials.yaml ocp-test/manifests/.
 cp ~/Downloads/openshift-ingress-operator-cloud-credentials-credentials.yaml ocp-test/manifests/.
 cp ~/Downloads/openshift-machine-api-powervs-credentials-credentials.yaml ocp-test/manifests/.
+cp ~/Downloads/openshift-cluster-csi-drivers-ibm-powervs-cloud-credentials-credentials.yaml ocp-test/manifests/.
 ```
 Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. (This will work if you have enough access, but that's not technically how users will do this, so please help us find problems early by doing it this way). You may also created these service ids and files yourself if you want. Just remember to delete old service IDs. For more information, see https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#ibm-cloud-power-vs and https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
 
