@@ -3,24 +3,48 @@
 
 > Note: The intention for this doc is to address instructions to install, todos, issues, anything we want to maintain as a running doc
 
-### How to trigger ipi installer:
+## How to trigger ipi installer:
 
-Pre-reqs:
+**Pre-reqs:**
 - [optional] A resource group. If none is supplied the default group will be used.
 - A precreated DNS domain in IBM Cloud CIS (this can be reused by as many teams as wanted, as long as cluster names are unique)
 - A pre-created Power VS Service Instance
 
-If building from source:
+### Release Images
+
+**Option 1**: From mirror site(suitable for the GA'ed builds)
+
+* Release bits: https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp/
+* Pre-release bits: https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview/
+
+**Option 2**: From ppc64le release page(For CI and nightly builds
+
+Single arch ppc64le images: https://openshift-release-ppc64le.apps.ci.l2s4.p1.openshiftapps.com, clink on the relevant build.
+
+Multi-arch images: https://multi.ocp.releases.ci.openshift.org(useful for project like hypershift)
+
+
+### Get the installer:
+
+**Option 1**: Build from source(developer's flow, not suggested for the testing)
 - Git clone and build the code
   ```shell
-  $ git clone https://github.com/openshift-powervs/installer.git && cd installer
+  $ git clone https://github.com/openshift/installer.git && cd installer
   $ go mod vendor
   $ DEFAULT_ARCH=ppc64le ./hack/build.sh
   ```
-Or get the installer from the latest nightly (e.g.https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview/4.11.0-0.nightly-ppc64le-2022-05-06-144942/openshift-install-linux-amd64.tar.gz)
 
+**Option 2**: From Nightly bits(suitable for the testing)
 
-- Set the environment variables
+Get the installer from the latest nightly (e.g.https://mirror.openshift.com/pub/openshift-v4/ppc64le/clients/ocp-dev-preview/4.11.0-0.nightly-ppc64le-2022-05-06-144942/openshift-install-linux-amd64.tar.gz)
+
+**Option 3**: Extract from the release image(suitable for the testing)
+
+```shell
+$ oc adm release extract --tools registry.ci.openshift.org/ocp-ppc64le/release-ppc64le:4.12.0-0.nightly-ppc64le-2022-09-02-071559
+```
+
+### Set the environment variables
   ```shell
   export IBMCLOUD_API_KEY=<API_KEY>
   export OPENSHIFT_INSTALL_RELEASE_IMAGE_OVERRIDE=quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-05-10-222820
@@ -30,7 +54,7 @@ Or get the installer from the latest nightly (e.g.https://mirror.openshift.com/p
      Make sure you can pull the image before you spin up a cluster, e.g. `podman pull quay.io/openshift-release-dev/ocp-release-nightly:4.11.0-0.nightly-ppc64le-2022-04-14-130031`
 <br>
 
-- Create the installation directory and Install config file
+### Create the installation directory and Install config file
 
 If you don't have an install-config.yaml already:
 ```shell
@@ -45,12 +69,12 @@ $ ./bin/openshift-install  create install-config --dir ocp-test
 
 Note: When testing in staging, manually update the sysType to `sysType: s922-ocp`
 
-- Create manifests
+### Create manifests
 
 ```shell
 ./bin/openshift-install create manifests --dir ocp-test
 ```
-- Cloud Credentials
+### Cloud Credentials
 
 Extract cloud credential requests from the build and generate cloud credentials using ccoctl
 ```shell
@@ -66,7 +90,7 @@ cp ~/Downloads/openshift-cluster-csi-drivers-ibm-powervs-cloud-credentials-crede
 ```
 Note: These will contain API keys that are tied to a service account created under your account. Do not change the API Keys here to your own. (This will work if you have enough access, but that's not technically how users will do this, so please help us find problems early by doing it this way). You may also created these service ids and files yourself if you want. Just remember to delete old service IDs. For more information, see https://github.com/openshift/cloud-credential-operator/blob/master/docs/ccoctl.md#ibm-cloud-power-vs and https://docs.openshift.com/container-platform/4.10/installing/installing_ibm_cloud_public/installing-ibm-cloud-customizations.html#manually-create-iam-ibm-cloud_installing-ibm-cloud-customizations
 
-- Trigger the installer
+### Trigger the installer
   ```shell
   TF_LOG=debug ./bin/openshift-install create cluster --log-level=debug --dir ocp-test
   ```
