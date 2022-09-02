@@ -19,9 +19,9 @@
 
 **Option 2**: From ppc64le release page(For CI and nightly builds
 
-Single arch ppc64le images: https://openshift-release-ppc64le.apps.ci.l2s4.p1.openshiftapps.com, clink on the relevant build.
+Single arch ppc64le images: https://openshift-release-ppc64le.apps.ci.l2s4.p1.openshiftapps.com, clink on the relevant build)
 
-Multi-arch images: https://multi.ocp.releases.ci.openshift.org(useful for project like hypershift)
+Multi-arch images: https://multi.ocp.releases.ci.openshift.org (useful for project like hypershift)
 
 
 ### Get the installer:
