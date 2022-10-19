@@ -10,6 +10,8 @@
 - A precreated DNS domain in IBM Cloud CIS (this can be reused by as many teams as wanted, as long as cluster names are unique)
 - A pre-created Power VS Service Instance
 
+> Note: Make sure that your DHCP CIDR doesn't overlap with any other network **in the same zone in your Power VS account.** If you're installing 4.11, which doesn't have the option to configure the CIDR, make sure to only install one IPI cluster per account per zone. For 4.12 installs, you make specify the network CIDR to ensure that no clusters' networks overlap. 
+
 ### Release Images
 
 **Option 1**: From mirror site(suitable for the GA'ed builds)
